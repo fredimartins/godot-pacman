@@ -1,0 +1,48 @@
+[gd_scene load_steps=4 format=3 uid="uid://c08y2mimj1dso"]
+
+[ext_resource type="Script" path="res://scripts/mobile_controls.gd" id="1_2op0f"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b8voo"]
+bg_color = Color(1, 1, 1, 0.16)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.35)
+corner_radius_top_left = 72
+corner_radius_top_right = 72
+corner_radius_bottom_right = 72
+corner_radius_bottom_left = 72
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_84omg"]
+bg_color = Color(1, 1, 1, 0.55)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+
+[node name="MobileControls" type="CanvasLayer"]
+script = ExtResource("1_2op0f")
+
+[node name="Controls" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Base" type="Panel" parent="Controls"]
+custom_minimum_size = Vector2(144, 144)
+offset_right = 144.0
+offset_bottom = 144.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_b8voo")
+
+[node name="Knob" type="Panel" parent="Controls/Base"]
+custom_minimum_size = Vector2(72, 72)
+offset_left = 36.0
+offset_top = 36.0
+offset_right = 108.0
+offset_bottom = 108.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_84omg")

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://e6s8mruwd4ku"]
+
+[ext_resource type="Texture2D" uid="uid://b8j4ua603t5i5" path="res://assets/Pellet/Pellet_Medium.png" id="1_euuo5"]
+[ext_resource type="Script" uid="uid://nqrvbieh2wqi" path="res://scenes/pellet.gd" id="2_bonx2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bonx2"]
+size = Vector2(23, 25)
+
+[node name="Pellet" type="Area2D" unique_id=1321649862]
+script = ExtResource("2_bonx2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2078093106]
+texture = ExtResource("1_euuo5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=401765133]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_bonx2")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://cps146416qbbu"]
+
+[ext_resource type="Texture2D" uid="uid://h71ud3s8c8n3" path="res://assets/Pacman/Pacman_02.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://cpqrjr3stm1r1" path="res://scenes/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://bbgj23q7gam4f" path="res://assets/Pacman/Pacman_Death_01.png" id="3_a8ls1"]
+[ext_resource type="Texture2D" uid="uid://bh35fl0wqe63" path="res://assets/Pacman/Pacman_01.png" id="3_dqkch"]
+[ext_resource type="Texture2D" uid="uid://vxf8adm234y3" path="res://assets/Pacman/Pacman_Death_02.png" id="4_qfm1y"]
+[ext_resource type="Texture2D" uid="uid://dn5n35q1uw6no" path="res://assets/Pacman/Pacman_03.png" id="4_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://coy4joj7785kn" path="res://assets/Pacman/Pacman_Death_03.png" id="5_fulsm"]
+[ext_resource type="AudioStream" uid="uid://bu756i3lh25h3" path="res://assets/Sounds/pacman_chomp.wav" id="5_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://dc32pr4l0exr7" path="res://assets/Pacman/Pacman_Death_04.png" id="6_4r5pv"]
+[ext_resource type="Texture2D" uid="uid://bghyra350hdga" path="res://assets/Pacman/Pacman_Death_05.png" id="7_60mlk"]
+[ext_resource type="Texture2D" uid="uid://bs55ta550rsj3" path="res://assets/Pacman/Pacman_Death_06.png" id="8_i4ail"]
+[ext_resource type="Texture2D" uid="uid://c3dh7n3hysm7o" path="res://assets/Pacman/Pacman_Death_07.png" id="9_a38lo"]
+[ext_resource type="Texture2D" uid="uid://d30tk7uppyp8r" path="res://assets/Pacman/Pacman_Death_08.png" id="10_4ni07"]
+[ext_resource type="Texture2D" uid="uid://bm2447s8rp6kl" path="res://assets/Pacman/Pacman_Death_09.png" id="11_l71n6"]
+[ext_resource type="Texture2D" uid="uid://malqtxrid8h4" path="res://assets/Pacman/Pacman_Death_10.png" id="12_ke2ow"]
+[ext_resource type="Texture2D" uid="uid://2xj6ip5thdc6" path="res://assets/Pacman/Pacman_Death_11.png" id="13_ujl30"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dqkch"]
+radius = 7.017834
+
+[sub_resource type="Animation" id="Animation_tuyoq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_3vyb7")]
+}
+
+[sub_resource type="Animation" id="Animation_31cv2"]
+resource_name = "death"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1818, 0.36666667, 0.56666666, 0.76666665, 0.96666664, 1.1666666, 1.3666667, 1.5666667, 1.7333333, 1.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("3_a8ls1"), ExtResource("4_qfm1y"), ExtResource("5_fulsm"), ExtResource("6_4r5pv"), ExtResource("7_60mlk"), ExtResource("8_i4ail"), ExtResource("9_a38lo"), ExtResource("10_4ni07"), ExtResource("11_l71n6"), ExtResource("12_ke2ow"), ExtResource("13_ujl30")]
+}
+
+[sub_resource type="Animation" id="Animation_fjrip"]
+resource_name = "default"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("3_dqkch"), ExtResource("1_3vyb7"), ExtResource("4_qlg0r")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_smehm"]
+_data = {
+&"RESET": SubResource("Animation_tuyoq"),
+&"death": SubResource("Animation_31cv2"),
+&"default": SubResource("Animation_fjrip")
+}
+
+[node name="Player" type="CharacterBody2D" unique_id=1670218725]
+platform_on_leave = 2
+script = ExtResource("1_g2els")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=988383557]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("1_3vyb7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=906519162]
+position = Vector2(0, 0.5)
+shape = SubResource("CircleShape2D_dqkch")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1947792411]
+libraries/ = SubResource("AnimationLibrary_smehm")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="." unique_id=959317202]
+stream = ExtResource("5_qlg0r")

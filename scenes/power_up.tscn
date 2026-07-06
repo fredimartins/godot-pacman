@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cqj2u80c30e3e"]
+
+[ext_resource type="Script" uid="uid://p6fqo5d1nofg" path="res://scenes/power_up.gd" id="1_ig136"]
+[ext_resource type="Texture2D" uid="uid://b32mlegxp51na" path="res://assets/Pellet/Pellet_Large.png" id="2_6iuya"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ig136"]
+radius = 18.248287
+
+[node name="PowerUp" type="Area2D" unique_id=910993278]
+script = ExtResource("1_ig136")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=368275670]
+shape = SubResource("CircleShape2D_ig136")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=409609085]
+texture = ExtResource("2_6iuya")
+
+[node name="Timer" type="Timer" parent="." unique_id=2078037562]
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

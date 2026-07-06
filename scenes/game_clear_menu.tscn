@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dbhmhhej7egjq"]
+
+[ext_resource type="Script" uid="uid://chmfy26xqdowt" path="res://scripts/game_clear_menu.gd" id="1_menu"]
+
+[node name="GameClearMenu" type="CanvasLayer" unique_id=61594469]
+process_mode = 2
+script = ExtResource("1_menu")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=759715104]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -70.0
+offset_right = 140.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=830720141]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1330168333]
+layout_mode = 2
+text = "Parabens!!!"
+horizontal_alignment = 1
+
+[node name="PointsLabelEmpty2" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1385881375]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="PointsLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=2111239554]
+layout_mode = 2
+text = "Sua pontuação final foi de:"
+horizontal_alignment = 1
+
+[node name="PointsLabelValue" type="Label" parent="PanelContainer/VBoxContainer" unique_id=957858288]
+layout_mode = 2
+text = "0"
+horizontal_alignment = 1
+
+[node name="PointsLabelEmpty" type="Label" parent="PanelContainer/VBoxContainer" unique_id=731146446]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="RestartGameButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1318755685]
+layout_mode = 2
+text = "Reiniciar"

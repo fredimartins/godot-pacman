@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dl2hqwdisrv2j"]
+
+[ext_resource type="Script" uid="uid://cbitfh14kcyq1" path="res://scripts/level_clear_menu.gd" id="1_880qh"]
+
+[node name="GameClearMenu" type="CanvasLayer" unique_id=61594469]
+process_mode = 2
+script = ExtResource("1_880qh")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=759715104]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -70.0
+offset_right = 140.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=830720141]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1330168333]
+layout_mode = 2
+text = "Fase completa!"
+horizontal_alignment = 1
+
+[node name="NextLevelButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1115007548]
+layout_mode = 2
+text = "Proxima fase"
